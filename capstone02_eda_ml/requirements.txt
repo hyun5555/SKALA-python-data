@@ -1,0 +1,9 @@
+polars>=1.30,<2
+pyarrow>=20,<22
+pandas>=2.2,<3
+numpy>=2,<3
+plotly>=6,<7
+scipy>=1.13,<2
+scikit-learn>=1.6,<2
+joblib>=1.4,<2
+pytest>=8,<9

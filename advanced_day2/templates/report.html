@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: {{ theme.background }}; color: #1f2937; font-family: Arial, sans-serif; }
+    main { max-width: 820px; margin: 40px auto; padding: 0 20px; }
+    .banner { padding: 28px; border-radius: 16px; background: {{ theme.primary }}; color: white; }
+    .banner h1 { margin: 0 0 10px; font-size: 28px; }
+    .banner p { margin: 5px 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0; }
+    .card, .table-box { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 16px #00000012; }
+    .card span { color: #6b7280; font-size: 14px; }
+    .card strong { display: block; margin-top: 8px; color: {{ theme.primary }}; font-size: 23px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    th { color: {{ theme.primary }}; }
+    td:last-child, th:last-child { text-align: right; }
+    @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="banner">
+      <h1>{{ theme.emoji }} {{ title }}</h1>
+      <p>{{ theme.greeting }}</p>
+      <p>{{ theme.period }} 리포트 · 생성 시각: {{ generated_at }}</p>
+    </section>
+
+    <section class="cards">
+      {% for name, value in kpi.items() %}
+      <article class="card">
+        <span>{{ name }}</span>
+        <strong>{{ '{:,}'.format(value) }}{% if name != '주문수' %}원{% else %}건{% endif %}</strong>
+      </article>
+      {% endfor %}
+    </section>
+
+    <section class="table-box">
+      <h2>카테고리별 매출</h2>
+      <table>
+        <thead><tr><th>카테고리</th><th>매출</th></tr></thead>
+        <tbody>
+          {% for row in by_category %}
+          <tr><td>{{ row.category }}</td><td>{{ '{:,.0f}'.format(row.amount) }}원</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

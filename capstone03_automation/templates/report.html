@@ -1,0 +1,30 @@
+<!-- templates/report.html -->
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<style>
+  body { font-family: sans-serif; margin: 40px; }
+  table { border-collapse: collapse; min-width: 420px; }
+  th, td { border: 1px solid #ccc; padding: 8px 14px; }
+  th { background: #1F3864; color: white; }
+</style></head><body>
+ 
+  <h1>{{ title }}</h1>
+  <p>생성 시각: {{ generated_at }}</p>
+ 
+  <h2>핵심 지표</h2>
+  <ul>
+  {% for k, v in kpi.items() %}
+    <li>{{ k }}: {{ '{:,}'.format(v) }}</li>
+  {% endfor %}
+  </ul>
+  <h2>카테고리별 매출</h2>
+  <table>
+    <tr><th>카테고리</th><th>매출</th></tr>
+    {% for row in by_category %}
+    <tr><td>{{ row.category }}</td><td>{{ '{:,.0f}'.format(row.amount) }}</td></tr>
+    {% endfor %}
+  </table>
+ 
+</body></html>

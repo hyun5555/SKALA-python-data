@@ -27,6 +27,7 @@ dist/
 
 # Generated project output
 **/output/
+**/data/
 **/demo_output/
 **/final_demo/
 

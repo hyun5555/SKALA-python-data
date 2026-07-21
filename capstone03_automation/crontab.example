@@ -1,0 +1,2 @@
+# 무인 일일 리포트
+0 9 * * * cd /Users/sonhyeon-a/workspace/skala_python/capstone03_automation && /usr/bin/env python3 report.py >> output/cron.log 2>&1
